@@ -35,6 +35,7 @@
   --radius-xxl: 28px;
   --radius-full: 9999px;
 }
+
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -52,14 +53,49 @@ nav.top-app-bar {
   color:var(--md-sys-on-primary);
   box-shadow:var(--elevation-2);
 }
+/* 狗屁补习班 - 独立计数器样式 */
+.gp-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto;
+  padding: 14px 28px;
+  background: rgba(186, 26, 26, 0.15);
+  border: 1px solid rgba(186, 26, 26, 0.4);
+  border-radius: 9999px; /* 胶囊圆角 */
+  font-family: "Roboto", "Noto Sans SC", "PingFang SC", sans-serif;
+  box-shadow: 0 4px 12px rgba(186, 26, 26, 0.1);
+  backdrop-filter: blur(4px); /* 毛玻璃效果（可选） */
+}
+
+.gp-counter .counter-label {
+  color: #ffcdd2;
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.gp-counter .counter-value {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #ffeb3b;
+  margin: 0 8px;
+  text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+  font-variant-numeric: tabular-nums; /* 数字等宽，加载时防止宽度跳动 */
+  min-width: 40px;
+  text-align: center;
+}
 .nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; }
 .brand { font-weight:700; font-size:1.25rem; letter-spacing:0.05em; }
 .brand span { color:#ffeb3b; }
 .nav-links { display:flex; gap:12px; }
 .nav-links a {
-  color:rgba(255,255,255,0.92); text-decoration:none;
-  font-size:0.95rem; font-weight:500;
-  padding:8px 12px; border-radius:var(--radius-lg);
+  color:rgba(255,255,255,0.92);
+  text-decoration:none;
+  font-size:0.95rem;
+  font-weight:500;
+  padding:8px 12px;
+  border-radius:var(--radius-lg);
   transition:background 0.2s;
 }
 .nav-links a:hover { color:#fff; background:rgba(255,255,255,0.12); }
@@ -67,10 +103,13 @@ nav.top-app-bar {
 
 /* --- Disclaimer --- */
 .disclaimer-banner {
-  background-color: #fff3cd; color: #856404; 
+  background-color: #fff3cd;
+  color: #856404;
   border-bottom: 1px solid #ffeeba;
-  padding: 12px 24px; text-align: center;
-  font-size: 0.9rem; font-weight: 500;
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 .disclaimer-banner strong { color: #dc3545; font-weight: 700; }
 
@@ -91,13 +130,25 @@ header.hero {
 /* --- M3 Buttons --- */
 .btn-filled {
   display:inline-flex; align-items:center; gap:8px;
-  background:var(--md-sys-primary); color:var(--md-sys-on-primary);
-  padding:14px 28px; border-radius:var(--radius-full);
-  text-decoration:none; font-weight:500; font-size:1rem;
-  box-shadow:var(--elevation-1); transition:all 0.2s; border:none; cursor:pointer;
+  background:var(--md-sys-primary);
+  color:var(--md-sys-on-primary);
+  padding:14px 28px;
+  border-radius:var(--radius-full);
+  text-decoration:none;
+  font-weight:500;
+  font-size:1rem;
+  box-shadow:var(--elevation-1);
+  transition:all 0.2s;
+  border:none;
+  cursor:pointer;
   font-family: inherit;
+  position: relative;
+  overflow: hidden;
 }
-.btn-filled:hover:not(:disabled) { box-shadow:var(--elevation-2); filter:brightness(1.1); }
+.btn-filled:hover:not(:disabled) {
+  box-shadow:var(--elevation-2);
+  filter:brightness(1.1);
+}
 .btn-filled:disabled {
   background: var(--md-sys-surface-variant);
   color: var(--md-sys-on-surface-variant);
@@ -105,12 +156,46 @@ header.hero {
   box-shadow: none;
   filter: none;
 }
+
+/* 已报名状态按钮样式 */
+.btn-filled.applied {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-filled.applied::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple-applied 0.6s ease-out;
+}
+
+@keyframes ripple-applied {
+  to {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
 .btn-outlined {
   display:inline-flex; align-items:center; gap:8px;
-  background:transparent; color:var(--md-sys-primary);
-  padding:14px 28px; border-radius:var(--radius-full);
-  text-decoration:none; font-weight:500; font-size:1rem;
-  border:1px solid var(--md-sys-outline); transition:all 0.2s; cursor:pointer;
+  background:transparent;
+  color:var(--md-sys-primary);
+  padding:14px 28px;
+  border-radius:var(--radius-full);
+  text-decoration:none;
+  font-weight:500;
+  font-size:1rem;
+  border:1px solid var(--md-sys-outline);
+  transition:all 0.2s;
+  cursor:pointer;
   font-family: inherit;
 }
 .btn-outlined:hover { background:rgba(0,95,184,0.08); }
@@ -123,8 +208,10 @@ section { padding:80px 0; }
 
 /* --- M3 Cards --- */
 .md-card {
-  background:#fff; border-radius:var(--radius-xl);
-  box-shadow:var(--elevation-1); overflow:hidden;
+  background:#fff;
+  border-radius:var(--radius-xl);
+  box-shadow:var(--elevation-1);
+  overflow:hidden;
   transition: box-shadow 0.3s, transform 0.3s;
 }
 .md-card:hover { box-shadow:var(--elevation-2); transform: translateY(-4px); }
@@ -133,25 +220,40 @@ section { padding:80px 0; }
 .chip-group { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; justify-content:center; }
 .md-chip {
   display:inline-flex; align-items:center; gap:6px;
-  padding:8px 16px; border-radius:var(--radius-sm);
-  background:var(--md-sys-secondary-container); color:var(--md-sys-on-secondary-container);
-  font-size:0.9rem; font-weight:500; border:1px solid transparent;
+  padding:8px 16px;
+  border-radius:var(--radius-sm);
+  background:var(--md-sys-secondary-container);
+  color:var(--md-sys-on-secondary-container);
+  font-size:0.9rem;
+  font-weight:500;
+  border:1px solid transparent;
 }
 .md-chip.outline {
-  background:transparent; border:1px solid var(--md-sys-outline); color:var(--md-sys-on-surface);
+  background:transparent;
+  border:1px solid var(--md-sys-outline);
+  color:var(--md-sys-on-surface);
 }
-.md-chip .dot { width:8px; height:8px; border-radius:50%; background:var(--md-sys-error); }
+.md-chip .dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--md-sys-error);
+}
 
 /* --- Grid Layouts --- */
-.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.grid-3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
 @media(max-width:900px){ .grid-3{ grid-template-columns:1fr; } }
-
 .target-card { padding:32px; text-align:center; }
 .target-card .icon-wrap {
-  width:72px; height:72px; border-radius:var(--radius-lg);
-  background:var(--md-sys-tertiary-container); color:var(--md-sys-tertiary);
+  width:72px; height:72px;
+  border-radius:var(--radius-lg);
+  background:var(--md-sys-tertiary-container);
+  color:var(--md-sys-tertiary);
   display:flex; align-items:center; justify-content:center;
-  font-size:2rem; margin:0 auto 20px;
+  font-size:2rem;
+  margin:0 auto 20px;
 }
 .target-card h3 { font-size:1.3rem; font-weight:500; margin-bottom:12px; }
 .target-card p { color:var(--md-sys-on-surface-variant); font-size:0.95rem; }
@@ -159,14 +261,15 @@ section { padding:80px 0; }
 /* --- M3 Stepper (Timeline) --- */
 .stepper { max-width:700px; margin:0 auto; position:relative; }
 .stepper::before {
-  content:''; position:absolute; left:24px; top:0; bottom:0; width:2px;
-  background:var(--md-sys-outline); opacity:0.3;
+  content:''; position:absolute; left:24px; top:0; bottom:0;
+  width:2px; background:var(--md-sys-outline); opacity:0.3;
 }
 .step { display:flex; gap:24px; margin-bottom:40px; position:relative; }
 .step:last-child { margin-bottom:0; }
 .step-marker {
   width:48px; height:48px; border-radius:50%; flex-shrink:0;
-  background:var(--md-sys-primary); color:var(--md-sys-on-primary);
+  background:var(--md-sys-primary);
+  color:var(--md-sys-on-primary);
   display:flex; align-items:center; justify-content:center;
   font-weight:700; font-size:1.2rem; z-index:2;
   box-shadow:var(--elevation-1);
@@ -175,46 +278,88 @@ section { padding:80px 0; }
 .step-content h4 { font-size:1.2rem; font-weight:500; margin-bottom:8px; }
 .step-content p { color:var(--md-sys-on-surface-variant); }
 .step-content .tag {
-  display:inline-block; margin-top:8px; padding:4px 10px;
-  background:var(--md-sys-error); color:#fff; border-radius:var(--radius-sm);
-  font-size:0.8rem; font-weight:500;
+  display:inline-block; margin-top:8px;
+  padding:4px 10px;
+  background:var(--md-sys-error);
+  color:#fff;
+  border-radius:var(--radius-sm);
+  font-size:0.8rem;
+  font-weight:500;
 }
 
 /* --- FAQ Accordion --- */
 .faq-list { max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
-.faq-item { border:1px solid var(--md-sys-surface-variant); border-radius:var(--radius-lg); overflow:hidden; }
+.faq-item {
+  border:1px solid var(--md-sys-surface-variant);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
 .faq-item summary {
-  padding:20px 24px; font-weight:500; font-size:1.05rem; cursor:pointer;
-  display:flex; justify-content:space-between; align-items:center;
-  list-style:none; background:#fff; transition:background 0.2s;
+  padding:20px 24px;
+  font-weight:500;
+  font-size:1.05rem;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  list-style:none;
+  background:#fff;
+  transition:background 0.2s;
 }
 .faq-item summary::-webkit-details-marker { display:none; }
 .faq-item summary:hover { background:var(--md-sys-surface-variant); }
-.faq-item summary::after { content:'+'; font-size:1.5rem; font-weight:300; color:var(--md-sys-primary); transition:transform 0.3s; }
+.faq-item summary::after {
+  content:'+';
+  font-size:1.5rem;
+  font-weight:300;
+  color:var(--md-sys-primary);
+  transition:transform 0.3s;
+}
 .faq-item[open] summary::after { transform:rotate(45deg); }
-.faq-item .answer { padding:0 24px 20px; color:var(--md-sys-on-surface-variant); border-top:1px solid var(--md-sys-surface-variant); padding-top:16px; }
+.faq-item .answer {
+  padding:0 24px 20px;
+  color:var(--md-sys-on-surface-variant);
+  border-top:1px solid var(--md-sys-surface-variant);
+  padding-top:16px;
+}
 
 /* --- M3 FAB (Floating Action Button) --- */
 .fab {
   position:fixed; bottom:32px; right:32px; z-index:100;
-  width:64px; height:64px; border-radius:var(--radius-lg);
-  background:var(--md-sys-error); color:#fff;
+  width:64px; height:64px;
+  border-radius:var(--radius-lg);
+  background:var(--md-sys-error);
+  color:#fff;
   display:flex; align-items:center; justify-content:center;
-  font-size:1.8rem; text-decoration:none;
+  font-size:1.8rem;
+  text-decoration:none;
   box-shadow:var(--elevation-3);
   transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.fab:hover { transform:scale(1.05); box-shadow:0 6px 12px rgba(0,0,0,0.25); background:#991313; }
+.fab:hover {
+  transform:scale(1.05);
+  box-shadow:0 6px 12px rgba(0,0,0,0.25);
+  background:#991313;
+}
 .fab::after {
-  content:"联系荣哥"; position:absolute; right:76px;
-  background:var(--md-sys-on-surface); color:var(--md-sys-surface);
-  padding:6px 12px; border-radius:var(--radius-sm); font-size:0.85rem; font-weight:500;
-  white-space:nowrap; opacity:0; transform:translateX(10px); transition:all 0.3s;
-  pointer-events:none; box-shadow:var(--elevation-1);
+  content:"联系荣哥";
+  position:absolute; right:76px;
+  background:var(--md-sys-on-surface);
+  color:var(--md-sys-surface);
+  padding:6px 12px;
+  border-radius:var(--radius-sm);
+  font-size:0.85rem;
+  font-weight:500;
+  white-space:nowrap;
+  opacity:0;
+  transform:translateX(10px);
+  transition:all 0.3s;
+  pointer-events:none;
+  box-shadow:var(--elevation-1);
 }
 .fab:hover::after { opacity:1; transform:translateX(0); }
 
-/* --- M3 Snackbar --- */
+/* --- M3 Snackbar (增强版) --- */
 .md-snackbar {
   position: fixed;
   bottom: 110px;
@@ -222,8 +367,8 @@ section { padding:80px 0; }
   transform: translateX(-50%) translateY(100px);
   background: var(--md-sys-on-surface);
   color: var(--md-sys-surface);
-  padding: 14px 24px;
-  border-radius: var(--radius-sm);
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
   box-shadow: var(--elevation-3);
   display: flex;
   align-items: center;
@@ -239,6 +384,23 @@ section { padding:80px 0; }
   transform: translateX(-50%) translateY(0);
   opacity: 1;
 }
+.md-snackbar .snackbar-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.md-snackbar .snackbar-text {
+  flex: 1;
+  line-height: 1.5;
+}
+.md-snackbar .snackbar-text .title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.md-snackbar .snackbar-text .desc {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
 .md-snackbar .action-btn {
   background: transparent;
   border: none;
@@ -246,10 +408,11 @@ section { padding:80px 0; }
   font-weight: 700;
   cursor: pointer;
   font-size: 0.9rem;
-  padding: 4px 8px;
+  padding: 8px 16px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   font-family: inherit;
+  transition: background 0.2s;
 }
 .md-snackbar .action-btn:hover {
   background: rgba(255, 255, 255, 0.1);
@@ -268,10 +431,7 @@ section { padding:80px 0; }
   pointer-events: none;
   transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.md-dialog-overlay.show {
-  opacity: 1;
-  pointer-events: auto;
-}
+.md-dialog-overlay.show { opacity: 1; pointer-events: auto; }
 .md-dialog {
   background: var(--md-sys-surface);
   border-radius: var(--radius-xxl);
@@ -284,66 +444,16 @@ section { padding:80px 0; }
   transform: scale(0.9) translateY(20px);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.md-dialog-overlay.show .md-dialog {
-  transform: scale(1) translateY(0);
-}
-.md-dialog-header {
-  padding: 24px 24px 16px;
-}
-.md-dialog-header h3 {
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--md-sys-on-surface);
-}
-.md-dialog-body {
-  padding: 0 24px 24px;
-  overflow-y: auto;
-  flex: 1;
-}
-.md-dialog-body h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-top: 16px;
-  margin-bottom: 8px;
-  color: var(--md-sys-on-surface);
-}
-.md-dialog-body p {
-  font-size: 0.92rem;
-  color: var(--md-sys-on-surface-variant);
-  margin-bottom: 12px;
-  line-height: 1.7;
-  text-indent: 2em;
-}
-.md-dialog-body .article-num {
-  font-weight: 700;
-  color: var(--md-sys-on-surface);
-}
-.md-dialog-body .seal {
-  text-align: right;
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--md-sys-surface-variant);
-  font-size: 0.9rem;
-  color: var(--md-sys-on-surface-variant);
-}
-.md-dialog-body .seal .stamp {
-  display: inline-block;
-  border: 3px solid var(--md-sys-error);
-  color: var(--md-sys-error);
-  padding: 8px 16px;
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 0.85rem;
-  transform: rotate(-15deg);
-  margin-top: 8px;
-  opacity: 0.8;
-}
-.md-dialog-actions {
-  padding: 16px 24px 24px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
+.md-dialog-overlay.show .md-dialog { transform: scale(1) translateY(0); }
+.md-dialog-header { padding: 24px 24px 16px; }
+.md-dialog-header h3 { font-size: 1.5rem; font-weight: 500; color: var(--md-sys-on-surface); }
+.md-dialog-body { padding: 0 24px 24px; overflow-y: auto; flex: 1; }
+.md-dialog-body h4 { font-size: 1.1rem; font-weight: 700; margin-top: 16px; margin-bottom: 8px; color: var(--md-sys-on-surface); }
+.md-dialog-body p { font-size: 0.92rem; color: var(--md-sys-on-surface-variant); margin-bottom: 12px; line-height: 1.7; text-indent: 2em; }
+.md-dialog-body .article-num { font-weight: 700; color: var(--md-sys-on-surface); }
+.md-dialog-body .seal { text-align: right; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--md-sys-surface-variant); font-size: 0.9rem; color: var(--md-sys-on-surface-variant); }
+.md-dialog-body .seal .stamp { display: inline-block; border: 3px solid var(--md-sys-error); color: var(--md-sys-error); padding: 8px 16px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; transform: rotate(-15deg); margin-top: 8px; opacity: 0.8; }
+.md-dialog-actions { padding: 16px 24px 24px; display: flex; justify-content: flex-end; gap: 12px; }
 .md-dialog-actions .btn-text {
   background: transparent;
   border: none;
@@ -356,8 +466,32 @@ section { padding:80px 0; }
   transition: background 0.2s;
   font-family: inherit;
 }
-.md-dialog-actions .btn-text:hover {
-  background: rgba(0, 95, 184, 0.08);
+.md-dialog-actions .btn-text:hover { background: rgba(0, 95, 184, 0.08); }
+
+/* 确认对话框特殊样式 */
+.md-dialog.confirm-dialog .md-dialog-header {
+  text-align: center;
+  padding: 32px 24px 16px;
+}
+.md-dialog.confirm-dialog .confirm-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+.md-dialog.confirm-dialog .md-dialog-body {
+  text-align: center;
+}
+.md-dialog.confirm-dialog .md-dialog-body p {
+  text-indent: 0;
+  font-size: 1rem;
+}
+.md-dialog.confirm-dialog .confirm-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 0.85rem;
+  color: #856404;
 }
 
 /* --- Clickable link style for agreements --- */
@@ -369,18 +503,46 @@ section { padding:80px 0; }
   text-underline-offset: 3px;
   transition: color 0.2s;
 }
-.agreement-link:hover {
-  color: var(--md-sys-error);
+.agreement-link:hover { color: var(--md-sys-error); }
+
+/* --- 报名状态徽章 --- */
+.apply-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--md-sys-primary-container);
+  color: var(--md-sys-on-primary-container);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 16px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s;
+}
+.apply-status-badge.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.apply-status-badge .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 /* --- Footer --- */
 footer { background:#1c1d22; color:rgba(255,255,255,0.8); padding:60px 0 40px; text-align:center; }
 footer .f-brand { font-weight:500; font-size:1.4rem; margin-bottom:16px; color:#fff; }
 footer p { font-size:0.9rem; opacity:0.85; margin-bottom:8px; }
-footer .disclaimer-text {
-  margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);
-  font-size:0.8rem; color:rgba(255,255,255,0.5); max-width:700px; margin-left:auto; margin-right:auto; line-height:1.8; text-align:left;
-}
+footer .disclaimer-text { margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.8rem; color:rgba(255,255,255,0.5); max-width:700px; margin-left:auto; margin-right:auto; line-height:1.8; text-align:left; }
 footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
 
 @media print {
@@ -394,7 +556,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
 
 <nav class="top-app-bar">
   <div class="wrap nav-inner">
-    <div class="brand">狗屁<span>数学</span> · 招生网</div>
+    <div class="brand">狗屁<span>数学</span>招生网站</div>
     <div class="nav-links">
       <a href="#targets">招生对象</a>
       <a href="#exam">入学测试</a>
@@ -405,7 +567,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
 </nav>
 
 <div class="disclaimer-banner">
-  <strong>⚠️ 郑重声明：</strong>本页面为<strong>纯属虚构的恶搞/娱乐性质页面</strong>。不存在任何真实的招生、收费或教育培训业务。请勿当真，切勿转账！
+  <strong>郑重声明：</strong>本页面为<strong>纯属虚构的恶搞/娱乐性质页面</strong>。不存在任何真实的招生、收费或教育培训业务。请勿当真，切勿转账！
 </div>
 
 <header class="hero">
@@ -415,6 +577,10 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
     <div class="cta-group">
       <button id="applyBtn" class="btn-filled">📝 立即报名</button>
       <a href="#exam" class="btn-outlined">📖 查看考试大纲</a>
+    </div>
+    <div class="apply-status-badge" id="statusBadge">
+      <span class="status-dot"></span>
+      <span>✅ 已成功报名 · 大马正在赶来</span>
     </div>
     <div class="chip-group">
       <span class="md-chip"><span class="dot"></span> 零基础友好</span>
@@ -445,7 +611,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       <div class="target-card md-card">
         <div class="icon-wrap">🍽️</div>
         <h3>"来都来了，先吃饭吧"型</h3>
-        <p>来补习班的根本目的不是为了学习，而是为了品尝荣哥亲手制作的"狗屁大套餐"和"马尿碳酸饮料"。</p>
+        <p>来补习班的根本目的不是为了学习，而是为了品尝荣哥亲手制作的"狗屁锅盔大套餐"和"马尿碳酸饮料"。</p>
       </div>
     </div>
   </div>
@@ -462,7 +628,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
         <div class="step-marker">1</div>
         <div class="step-content">
           <h4>笔试：荣哥语录默写</h4>
-          <p>准确默写出"你们只管努力，剩下的都交给狗屁补习班"、"态度决定高度"等核心语录，错一字扣 10^64 分。</p>
+          <p>准确默写出"你们只管努力，剩下的都交给狗屁补习班"、"态度决定高度"等核心语录，错一字扣 TREE(3) 分。</p>
           <span class="tag">淘汰率 30%</span>
         </div>
       </div>
@@ -470,7 +636,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
         <div class="step-marker">2</div>
         <div class="step-content">
           <h4>面试：锅盔耐力测试</h4>
-          <p>在 3 分钟内吃完一个刚出炉的"肚皮味锅盔"，且全程不能喝水，以测试学生的咬合力和意志力。</p>
+          <p>在 3 分钟内吃完十个刚出炉的"肚皮味锅盔"，且全程不能喝水，以测试学生的咬合力和意志力。</p>
           <span class="tag">淘汰率 50%</span>
         </div>
       </div>
@@ -478,7 +644,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
         <div class="step-marker">3</div>
         <div class="step-content">
           <h4>体能：御马飞行考核</h4>
-          <p>成功驯服补习班专属的"大马"，并骑着它绕君兰中学操场狂奔三圈，证明你拥有强健的体魄来应对 25 小时的高强度留宿。</p>
+          <p>成功驯服补习班专属的"大马"，并骑着它绕君兰中学操场狂奔114圈，证明你拥有强健的体魄来应对 25 小时的高强度留宿。</p>
           <span class="tag">终极考验</span>
         </div>
       </div>
@@ -501,12 +667,12 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       <div class="target-card md-card">
         <div class="icon-wrap">💰</div>
         <h3>Step 2: 缴纳押金</h3>
-        <p>缴纳 1980 元"狗屁专属班"月度押金（支持锅盔抵现，汇率 1:1）。</p>
+        <p>缴纳 1980 元"狗屁专属班"月度押金（支持锅盔抵现，汇率 10:1）。</p>
       </div>
       <div class="target-card md-card">
         <div class="icon-wrap">👕</div>
         <h3>Step 3: 领取校服</h3>
-        <p>领取印有"狗屁数学"四个大字的定制校服，穿上它，你就是君兰街头最靓的仔。</p>
+        <p>领取印有"狗屁数学"四个大字的定制校服，穿上它，你就是北滘街头最靓的仔。</p>
       </div>
     </div>
   </div>
@@ -521,7 +687,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Q: 报了名如果学不会，能退钱吗？</summary>
-        <div class="answer">A: 绝对不能。但如果你实在学不会，我们可以把你留下来当助教，主要负责每天给荣哥洗锅盔和喂大马，包吃包住（被马踹死不负责hhh）。</div>
+        <div class="answer">A: 绝对不能。但如果你实在学不会，我们可以把你留下来当助教，主要负责每天给荣哥放狗屁和喂大马，包吃包住（被马踹死不负责hhh）。</div>
       </details>
       <details class="faq-item">
         <summary>Q: 页面上写的"全天25小时服务"是认真的吗？一天不是只有24小时吗？</summary>
@@ -529,7 +695,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       </details>
       <details class="faq-item">
         <summary>Q: 大马接送安全吗？会不会迟到？</summary>
-        <div class="answer">A: 我们的"大马"均经过君兰中学交警大队认证，不仅不堵车，还能走绿化带。唯一的缺点是偶尔会停下来吃路边的草，导致轻微迟到。</div>
+        <div class="answer">A: 我们的"大马"均经过君兰中学交警大队认证，不仅不堵车，还能走绿化带(扣分不怪我们)。唯一的缺点是偶尔会停下来吃路边的草，导致"轻微"迟到。</div>
       </details>
       <details class="faq-item">
         <summary>Q: 饮品里的"马尿"是真的吗？</summary>
@@ -546,7 +712,11 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
     <div class="f-brand">狗屁数学补习班 · 招生办</div>
     <p>地址：君兰中学正对面 狗屁大道 114514 号</p>
     <p>招生热线：191 9178 1313 </p>
-    
+ <div class="counter">
+      <span>⚠️ 累计坑骗扎啤数量：</span>
+      <span id="busuanzi_value_site_uv">0</span>
+      <span> 人</span>
+    </div>
     <div class="disclaimer-text">
       <p><strong>【法律与免责声明】</strong></p>
       <p>1. 本招生页面所有内容（包括招生对象、入学测试、报名流程、FAQ等）均为创作者出于娱乐、恶搞或前端编程练习目的而虚构。</p>
@@ -554,15 +724,39 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       <p>3. 任何试图向本页面提供的联系方式转账、报名或签署协议的行为，均为无效且荒谬的。请广大网友及未成年人保持理智，切勿上当受骗。</p>
       <p>4. 页面中涉及的"君兰中学"等名称仅为本地化恶搞梗，无意冒犯任何真实学校及教育机构。</p>
     </div>
-    
     <p style="margin-top: 24px; font-size: 0.85rem;">© 2026 狗屁补习班项目组 · 仅供娱乐 · Material 3 Design</p>
   </div>
 </footer>
 
-<!-- M3 Snackbar -->
+<!-- M3 Snackbar (增强版) -->
 <div id="snackbar" class="md-snackbar">
-  <span>🎉 报名成功！荣哥已派出大马去接你，请在校门口等候。</span>
+  <span class="snackbar-icon">🎉</span>
+  <div class="snackbar-text">
+    <div class="title">报名成功！</div>
+    <div class="desc">荣哥已派出大马去接你，你马上就可以成为狗屁补习班的学生了。</div>
+  </div>
   <button class="action-btn" onclick="hideSnackbar()">知道了</button>
+</div>
+
+<!-- 报名确认对话框 -->
+<div id="confirmDialog" class="md-dialog-overlay" onclick="closeDialogOnOverlay(event, 'confirmDialog')">
+  <div class="md-dialog confirm-dialog">
+    <div class="md-dialog-header">
+      <div class="confirm-icon">📝</div>
+      <h3>确认报名</h3>
+    </div>
+    <div class="md-dialog-body">
+      <p>你确定要报名"狗屁补习班"吗？</p>
+      <div class="confirm-warning">
+        报名后无法退款，大马会立即出发去接你！
+      </div>
+      
+    </div>
+    <div class="md-dialog-actions">
+      <button class="btn-text" onclick="closeDialog('confirmDialog')">我再想想</button>
+      <button class="btn-text" style="background:var(--md-sys-primary); color:var(--md-sys-on-primary);" onclick="confirmApply()">确认报名</button>
+    </div>
+  </div>
 </div>
 
 <!-- M3 Dialog 1: 自愿放弃普高承诺书 -->
@@ -572,25 +766,20 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       <h3>📜 自愿放弃普高承诺书</h3>
     </div>
     <div class="md-dialog-body">
-      <p style="text-align:center; font-weight:700; font-size:1.1rem; color:var(--md-sys-on-surface); text-indent:0;">编号：GP-2026-0000001</p>
-      
+      <p style="text-align:center; font-weight:700; font-size:1.1rem; color:var(--md-sys-on-surface); text-indent:0;">编号：GP-2026-114514</p>
       <h4>第一章 总则</h4>
       <p><span class="article-num">第一条</span> 本承诺书由"狗屁补习班"（以下简称"甲方"）与学生监护人（以下简称"乙方"）共同签署，具有不可撤销的法律效力（虽然并没有）。</p>
       <p><span class="article-num">第二条</span> 乙方在此郑重声明：经充分考虑、反复权衡、夜观天象及求神拜佛后，自愿放弃其子女考取普通高中的权利与义务。</p>
-      
       <h4>第二章 权利与义务</h4>
       <p><span class="article-num">第三条</span> 乙方承诺，自签署本承诺书之日起，不得以任何形式要求甲方对其子女的数学成绩承担任何责任。包括但不限于：考不上普高、考不上职高、考不上重高、考不上任何高。</p>
       <p><span class="article-num">第四条</span> 乙方理解并同意，甲方的教学目标并非"提高成绩"，而是"让学生活着走出补习班"。若学生在学习过程中产生对数学的永久性心理阴影，甲方概不负责。</p>
       <p><span class="article-num">第五条</span> 乙方承认，其子女当前的数学水平已与"狗屁"二字高度契合，且该契合度具有不可逆性。任何试图逆转该状态的行为均被视为对自然规律的亵渎。</p>
-      
       <h4>第三章 违约责任</h4>
-      <p><span class="article-num">第六条</span> 若乙方违反本承诺书任一条款，须向甲方赔偿精神损失费人民币 0.5 元，并公开向"大马"道歉，道歉时间不少于 25 小时。</p>
+      <p><span class="article-num">第六条</span> 若乙方违反本承诺书任一条款，须向甲方赔偿精神损失费人民币 0.5 元，并公开向"大马"道歉，道歉时间不少于 25 小时（限一天内）。</p>
       <p><span class="article-num">第七条</span> 若甲方违反本承诺书，乙方可向君兰中学门口的大马进行投诉，由大马以蹄子盖章后生效。</p>
-      
       <h4>第四章 附则</h4>
       <p><span class="article-num">第八条</span> 本承诺书自双方签字（或按蹄印）之日起生效，有效期至宇宙热寂或学生毕业（以先到者为准）。</p>
-      <p><span class="article-num">第九条</span> 本承诺书最终解释权归荣哥所有。若对条款有异议，荣哥有权拒绝解释。</p>
-      
+      <p><span class="article-num">第九条</span> 本承诺书最终解释权归荣哥所有。若对条款有异议，荣哥有拒绝解释的义务（=不会同意）。</p>
       <div class="seal">
         <p>甲方（盖章）：狗屁补习班</p>
         <p>乙方（签字）：___________</p>
@@ -613,29 +802,23 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
     </div>
     <div class="md-dialog-body">
       <p style="text-align:center; font-weight:700; font-size:1.1rem; color:var(--md-sys-on-surface); text-indent:0;">协议编号：HORSE-114514</p>
-      
       <h4>第一条 定义</h4>
       <p><span class="article-num">1.1</span> "大马"指甲方名下唯一指定接送用交通工具，品种不详，脾气暴躁，身高约 1.8 米（不含鬃毛），体重约 400 公斤（心情好时）至 800 公斤（心情不好时）。</p>
       <p><span class="article-num">1.2</span> "饲料"指维持大马正常运转所需的一切物质，包括但不限于：青草、胡萝卜、学生的暑假作业、以及家长的血压。</p>
       <p><span class="article-num">1.3</span> "代缴"指乙方委托甲方代为购买饲料的行为。甲方保留将饲料费用于购买锅盔原料的权利。</p>
-      
       <h4>第二条 费用标准</h4>
       <p><span class="article-num">2.1</span> 大马日常饲料费：每月人民币 198 元。如大马当月表现优异（指未踢伤任何学生），乙方需额外支付奖金 50 元。</p>
       <p><span class="article-num">2.2</span> 大马精神抚慰费：如大马在接送途中因堵车、被喇叭吓到、或看到路边的母马而情绪失控，乙方需承担精神抚慰费人民币 66 元/次。</p>
       <p><span class="article-num">2.3</span> 大马体检费：每学期一次，由君兰兽医站进行，费用 200 元，由乙方承担。体检项目包括：蹄子硬度、鬃毛光泽度、以及对数学公式的耐受程度。</p>
-      
       <h4>第三条 免责条款</h4>
       <p><span class="article-num">3.1</span> 因大马自身原因（如突然想吃绿化带、与路边的驴发生争执、或单纯不想上班）导致的接送延误，甲方不承担任何责任。</p>
       <p><span class="article-num">3.2</span> 学生在骑乘大马过程中如发生以下情况，甲方概不负责：被甩下来、被马嚼子误伤头发、因马奔跑速度过快导致书包飞出、或因马放屁导致呼吸道不适。</p>
       <p><span class="article-num">3.3</span> 如遇极端天气（如下刀子、下锅盔、或下马），接送服务自动暂停，乙方不得要求退费。</p>
-      
       <h4>第四条 违约责任</h4>
       <p><span class="article-num">4.1</span> 乙方如逾期未缴饲料费，甲方有权将大马派遣至乙方家中进行"友好催收"，催收方式包括但不限于：在门口嘶鸣、啃食门前绿化带、以及用蹄子敲门直到门坏掉。</p>
       <p><span class="article-num">4.2</span> 甲方如未能按时提供接送服务，乙方可向大马本人投诉。如大马拒绝回应，视为甲方已履行义务。</p>
-      
       <h4>第五条 争议解决</h4>
       <p><span class="article-num">5.1</span> 本协议履行过程中如发生争议，双方应首先协商解决。协商不成的，可提交至君兰中学操场，由大马担任仲裁员，以刨蹄子次数多者为胜方。</p>
-      
       <div class="seal">
         <p>甲方：狗屁补习班（大马代理人：荣哥）</p>
         <p>乙方（监护人签字）：___________</p>
@@ -645,7 +828,7 @@ footer .disclaimer-text strong { color:rgba(255,255,255,0.7); }
       </div>
     </div>
     <div class="md-dialog-actions">
-      <button class="btn-text" onclick="closeDialog('dialog2')">我再想想（大马不同意）</button>
+      <button class="btn-text" onclick="closeDialog('dialog2')">我再想想（大马等不及了）</button>
       <button class="btn-text" style="background:var(--md-sys-primary); color:var(--md-sys-on-primary);" onclick="closeDialog('dialog2')">同意代缴</button>
     </div>
   </div>
@@ -674,7 +857,6 @@ function hideSnackbar() {
   snackbar.classList.remove("show");
 }
 
-// Dialog functions
 function openDialog(id) {
   const dialog = document.getElementById(id);
   dialog.classList.add("show");
@@ -693,7 +875,6 @@ function closeDialogOnOverlay(event, id) {
   }
 }
 
-// Close dialog on Escape key
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     document.querySelectorAll(".md-dialog-overlay.show").forEach(d => {
@@ -703,24 +884,50 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-document.addEventListener("DOMContentLoaded", () => {
+// 报名确认流程
+function confirmApply() {
+  closeDialog('confirmDialog');
+  
   const applyBtn = document.getElementById("applyBtn");
   const snackbar = document.getElementById("snackbar");
+  const statusBadge = document.getElementById("statusBadge");
 
+  setCookie("goupi_apply", "1", 365);
+  applyBtn.disabled = true;
+  applyBtn.innerHTML = "✅ 已成功报名";
+  applyBtn.classList.add("applied");
+  
+  // 显示状态徽章
+  statusBadge.classList.add("show");
+  
+  // 显示Snackbar
+  snackbar.classList.add("show");
+  setTimeout(() => {
+    hideSnackbar();
+  }, 5000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const applyBtn = document.getElementById("applyBtn");
+  const statusBadge = document.getElementById("statusBadge");
+
+  // 检查是否已报名
   if (getCookie("goupi_apply") === "1") {
     applyBtn.disabled = true;
     applyBtn.innerHTML = "✅ 已成功报名";
+    applyBtn.classList.add("applied");
+    statusBadge.classList.add("show");
   }
 
+  // 点击报名按钮 - 先显示确认对话框
   applyBtn.addEventListener("click", () => {
-    setCookie("goupi_apply", "1", 365);
-    applyBtn.disabled = true;
-    applyBtn.innerHTML = "✅ 已成功报名";
-    snackbar.classList.add("show");
-    setTimeout(() => { hideSnackbar(); }, 4000);
+    if (!applyBtn.disabled) {
+      openDialog('confirmDialog');
+    }
   });
 });
 </script>
-
+<!-- 不蒜子访问量统计脚本 -->
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
