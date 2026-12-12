@@ -1285,6 +1285,454 @@ footer .last-updated time { font-variant-numeric: tabular-nums; }
   .md-card, .step-content { box-shadow: none; border: 1px solid #ccc; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   Material 2 theme layer
+   Re-skins the page to Material Design 2 while leaving the
+   dialog and snackbar components exactly as they are.
+   ============================================================ */
+
+:root {
+  --m2-primary: #1976d2;
+  --m2-primary-dark: #0d47a1;
+  --m2-primary-light: #bbdefb;
+  --m2-accent: #ffa000;
+  --m2-surface: #ffffff;
+  --m2-background: #fafafa;
+  --m2-on-surface: #212121;
+  --m2-on-surface-2: #757575;
+  --m2-divider: #e0e0e0;
+
+  --md-sys-color-primary: #1976d2;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #e3f2fd;
+  --md-sys-color-on-primary-container: #0d47a1;
+  --md-sys-color-secondary: #616161;
+  --md-sys-color-secondary-container: #eeeeee;
+  --md-sys-color-on-secondary-container: #212121;
+  --md-sys-color-tertiary: #ff8f00;
+  --md-sys-color-tertiary-container: #fff3e0;
+  --md-sys-color-on-tertiary-container: #e65100;
+  --md-sys-color-error: #d32f2f;
+  --md-sys-color-error-container: #ffebee;
+  --md-sys-color-on-error-container: #b71c1c;
+
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fafafa;
+  --md-sys-color-surface-container: #f5f5f5;
+  --md-sys-color-surface-container-high: #eeeeee;
+  --md-sys-color-surface-container-highest: #e0e0e0;
+  --md-sys-color-on-surface: #212121;
+  --md-sys-color-on-surface-variant: #757575;
+  --md-sys-color-outline: #bdbdbd;
+  --md-sys-color-outline-variant: #e0e0e0;
+
+  --m2-elev-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --m2-elev-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --m2-elev-4: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --m2-elev-6: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  --m2-elev-8: 0 19px 38px rgba(0, 0, 0, 0.30), 0 15px 12px rgba(0, 0, 0, 0.22);
+
+  --md-sys-elevation-1: var(--m2-elev-1);
+  --md-sys-elevation-2: var(--m2-elev-2);
+  --md-sys-elevation-3: var(--m2-elev-4);
+  --md-sys-elevation-4: var(--m2-elev-6);
+
+  --md-sys-shape-corner-xs: 2px;
+  --md-sys-shape-corner-sm: 2px;
+  --md-sys-shape-corner-md: 4px;
+  --md-sys-shape-corner-lg: 4px;
+  --md-sys-shape-corner-xl: 4px;
+  --md-sys-shape-corner-xxl: 4px;
+
+  --nav-bg: #1976d2;
+  --nav-bg-scrolled: #1565c0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: #90caf9;
+    --md-sys-color-on-primary: #00131f;
+    --md-sys-color-primary-container: #1565c0;
+    --md-sys-color-on-primary-container: #e3f2fd;
+    --md-sys-color-surface: #121212;
+    --md-sys-color-surface-container-lowest: #1e1e1e;
+    --md-sys-color-surface-container-low: #1a1a1a;
+    --md-sys-color-surface-container: #1e1e1e;
+    --md-sys-color-surface-container-high: #242424;
+    --md-sys-color-surface-container-highest: #2c2c2c;
+    --md-sys-color-on-surface: #ececec;
+    --md-sys-color-on-surface-variant: #b0b0b0;
+    --md-sys-color-outline: #6d6d6d;
+    --md-sys-color-outline-variant: #333333;
+    --nav-bg: #1e1e1e;
+    --nav-bg-scrolled: #242424;
+  }
+}
+
+body { background: var(--m2-background); color: var(--m2-on-surface); }
+
+/* ---------- app bar: solid primary, 4dp elevation ---------- */
+nav.top-app-bar {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: var(--m2-elev-4);
+}
+nav.top-app-bar.scrolled {
+  background: var(--nav-bg-scrolled);
+  box-shadow: var(--m2-elev-8);
+  border-bottom-color: transparent;
+}
+.brand, .brand span { color: #ffffff; }
+.brand .material-symbols-rounded { color: #ffffff; }
+.nav-links a { color: rgba(255, 255, 255, 0.88); border-radius: 4px; }
+.nav-links a:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.nav-links a.active { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+.scroll-progress { height: 3px; }
+.scroll-progress > span { background: #ffca28; border-radius: 0; }
+
+/* ---------- banners ---------- */
+.disclaimer-banner {
+  background: #b71c1c;
+  color: #ffffff;
+  border-radius: 0;
+  font-weight: 400;
+}
+.announcement-banner {
+  background: #ffeb3b;
+  color: #212121;
+  border-bottom: none;
+  box-shadow: var(--m2-elev-1);
+}
+.announcement-banner .ann-badge {
+  background: #d32f2f;
+  color: #ffffff;
+  border-radius: 2px;
+  animation: none;
+  box-shadow: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- hero: flat background, card imagery ---------- */
+header.hero {
+  background: var(--m2-background);
+  border-radius: 0;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 72px);
+}
+header.hero::before { display: none; }
+.hero .tag {
+  background: #e3f2fd;
+  color: #0d47a1;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+.hero h1 { font-weight: 500; letter-spacing: -0.01em; color: #212121; }
+.hero h1 .accent { color: var(--m2-primary); }
+.hero p { color: var(--m2-on-surface-2); }
+.hero-visual {
+  border-radius: 4px;
+  border: none;
+  box-shadow: var(--m2-elev-4);
+  background: #eeeeee;
+}
+.hero-visual img { transform: none; }
+.hero-visual:hover img { transform: none; }
+.hero-visual::after { display: none; }
+
+/* ---------- buttons: 36dp, 4dp radius, uppercase ---------- */
+.btn-filled, .btn-outlined {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: var(--m2-elev-1);
+}
+.btn-filled { background: var(--m2-primary); color: #ffffff; }
+.btn-filled:hover { box-shadow: var(--m2-elev-4); background: #1e88e5; }
+.btn-filled:active { transform: none; box-shadow: var(--m2-elev-8); }
+.btn-outlined {
+  background: transparent;
+  color: var(--m2-primary);
+  border: 1px solid var(--m2-divider);
+  box-shadow: none;
+}
+.btn-outlined:hover { background: rgba(25, 118, 210, 0.08); border-color: var(--m2-primary); box-shadow: none; }
+.btn-text { border-radius: 4px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; font-size: 0.8125rem; }
+.btn-filled::after, .btn-outlined::after, .btn-text::after { display: none; }
+
+/* ---------- chips: 32dp ---------- */
+.md-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: #eeeeee;
+  color: #212121;
+  font-size: 0.8125rem;
+  border: none;
+}
+.md-chip.outline { background: #ffffff; border: 1px solid #e0e0e0; color: #616161; }
+.md-chip .material-symbols-rounded { font-size: 16px; color: var(--m2-primary); }
+
+/* ---------- sections: flat, alternating ---------- */
+section { padding: clamp(40px, 6vw, 72px) 0; }
+section.surface {
+  background: #f5f5f5;
+  border-radius: 0;
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.sec-title { text-align: left; max-width: none; margin-bottom: clamp(24px, 3vw, 36px); }
+.sec-title h2 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #212121;
+}
+.sec-title h2::after { display: none; }
+.sec-title .sub { margin-top: 8px; color: var(--m2-on-surface-2); font-size: 0.9375rem; }
+section.surface .sec-title h2 { color: #212121; }
+
+/* ---------- cards: 4dp radius, 2dp elevation ---------- */
+.md-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 4px;
+  box-shadow: var(--m2-elev-2);
+}
+.md-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: var(--m2-elev-8);
+}
+
+/* ---------- pain ---------- */
+.pain-card { padding: clamp(20px, 2.4vw, 28px); }
+.pain-card .q { font-size: 1rem; font-weight: 500; color: #212121; }
+.pain-card .q .material-symbols-rounded {
+  background: #ffebee;
+  color: #d32f2f;
+  border-radius: 50%;
+}
+.pain-banner {
+  border-radius: 4px;
+  background: #d32f2f;
+  box-shadow: var(--m2-elev-4);
+}
+.pain-banner::before { display: none; }
+.pain-figure { max-width: 320px; }
+
+/* ---------- about ---------- */
+.about-grid { align-items: center; }
+.about-text h3 { font-weight: 500; }
+.about-photo {
+  border: none;
+  border-radius: 4px;
+  box-shadow: var(--m2-elev-4);
+}
+.about-inset {
+  border: 4px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: var(--m2-elev-6);
+  transform: none;
+}
+.about-media:hover .about-inset { transform: none; }
+
+/* ---------- teacher ---------- */
+.teacher-card { border-radius: 4px; }
+.avatar {
+  background: #e3f2fd;
+  color: #0d47a1;
+}
+.avatar::after { display: none; }
+.avatar-photo {
+  width: 190px;
+  height: 260px;
+  border-radius: 4px;
+  border: none;
+  background: #ffffff;
+  box-shadow: var(--m2-elev-2);
+  overflow: hidden;
+}
+.avatar-photo img { object-fit: cover; object-position: 50% 6%; }
+.avatar .role {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: var(--m2-elev-1);
+  font-size: 0.875rem;
+  color: #0d47a1;
+}
+.teacher-info h3 { font-weight: 500; }
+.teacher-info .note { color: var(--m2-primary); }
+
+/* ---------- services ---------- */
+.service .icon-wrap {
+  border-radius: 50%;
+  background: #e3f2fd;
+  color: #1976d2;
+  width: 48px;
+  height: 48px;
+}
+.service:hover .icon-wrap { transform: none; }
+.service h4 { font-weight: 500; }
+
+/* ---------- treaties ---------- */
+.treaty-card .icon {
+  border-radius: 50%;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.treaty-card:hover .icon { transform: none; border-radius: 50%; }
+.treaty-card h3 { font-weight: 500; }
+.treaty-card .btn-text .material-symbols-rounded { transition: transform 160ms linear; }
+
+/* ---------- table ---------- */
+.table-card { border-radius: 4px; }
+.table-card:hover { transform: none; }
+thead th {
+  background: #f5f5f5;
+  color: #616161;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #e0e0e0;
+}
+tbody td { border-top: 1px solid #eeeeee; font-size: 0.9375rem; }
+tbody tr:hover { background: #f5f5f5; }
+td.price { color: #1976d2; font-weight: 500; }
+.disclaimer-note { border-top: 1px solid #eeeeee; color: var(--m2-on-surface-2); }
+
+/* ---------- footer: dark flat ---------- */
+footer {
+  background: #212121;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0;
+  padding: clamp(40px, 6vw, 64px) 0 28px;
+}
+footer::before { display: none; }
+footer .f-brand { color: #ffffff; font-weight: 500; }
+footer .f-brand .material-symbols-rounded { color: #90caf9; }
+footer .disclaimer-text {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+}
+footer .disclaimer-text strong { color: rgba(255, 255, 255, 0.87); }
+footer .copyright { color: rgba(255, 255, 255, 0.45); }
+footer .last-updated { color: rgba(255, 255, 255, 0.45); }
+
+/* ---------- FAB: 56dp circle, 6dp elevation ---------- */
+.fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--m2-primary);
+  color: #ffffff;
+  border: none;
+  box-shadow: var(--m2-elev-6);
+  transition: box-shadow 160ms linear, background-color 160ms linear;
+}
+.fab:hover {
+  transform: none;
+  border-radius: 50%;
+  background: #1e88e5;
+  box-shadow: var(--m2-elev-8);
+}
+.fab:active { transform: none; }
+.fab .material-symbols-rounded { color: #ffffff; }
+.fab::after { display: none; }
+
+/* ---------- misc ---------- */
+.js .reveal { transition-duration: 260ms; }
+.agreement-link { text-decoration: none; color: var(--m2-primary); border-bottom: 1px dashed rgba(25, 118, 210, 0.5); }
+
+/* ---------- recruitment page components ---------- */
+.grid-3 > .target-card { border-radius: 4px; }
+.target-card .icon-wrap {
+  border-radius: 50%;
+  background: #fff3e0;
+  color: #ef6c00;
+  width: 56px;
+  height: 56px;
+}
+.target-card:hover .icon-wrap { transform: none; }
+.target-card h3 { font-weight: 500; }
+
+.stepper::before { background: #e0e0e0; opacity: 1; width: 2px; }
+.step-marker {
+  background: var(--m2-primary);
+  color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #f5f5f5, var(--m2-elev-2);
+  font-weight: 500;
+}
+.step-content {
+  border: none;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: var(--m2-elev-2);
+}
+.step:hover .step-content { border-color: transparent; box-shadow: var(--m2-elev-6); }
+.step-content h4 { font-weight: 500; }
+.step-content .tag {
+  border-radius: 2px;
+  background: #ffebee;
+  color: #c62828;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.faq-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.faq-item[open] { border-color: #1976d2; box-shadow: var(--m2-elev-2); }
+.faq-item summary { font-weight: 500; font-size: 0.9375rem; }
+.faq-item summary::after { color: #1976d2; }
+.faq-item .answer { border-top: 1px solid #eeeeee; color: var(--m2-on-surface-2); }
+
+.apply-status-badge {
+  border-radius: 2px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: none;
+  box-shadow: none;
+  font-weight: 500;
+}
+.btn-filled.applied { background: #2e7d32; box-shadow: var(--m2-elev-2); }
+
+/* extended FAB used on the recruitment page */
+.fab.fab-extended {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 48px;
+  min-width: 48px;
+  padding: 0 22px 0 16px;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.fab.fab-extended .material-symbols-rounded { font-size: 20px; }
+
 </style>
 </head>
 <body>
@@ -1453,9 +1901,9 @@ footer .last-updated time { font-variant-numeric: tabular-nums; }
 
 </main>
 
-<a href="#faq" class="fab" aria-label="联系荣哥" title="联系荣哥">
-  <span class="material-symbols-rounded" aria-hidden="true">chat</span>
-</a>
+<button type="button" class="fab fab-extended" id="applyFab" aria-label="报名" title="报名">
+  <span class="material-symbols-rounded" aria-hidden="true">edit_note</span>报名
+</button>
 
 <footer>
   <div class="wrap">
@@ -1481,7 +1929,7 @@ footer .last-updated time { font-variant-numeric: tabular-nums; }
       <p>3. 任何试图向本页面提供的联系方式转账、报名或签署协议的行为，均为无效且荒谬的。请广大网友及未成年人保持理智，切勿上当受骗。</p>
     </div>
     <p class="copyright">© 2026 狗屁补习班项目组 · 仅供娱乐 · Material 3 Design</p>
-    <p class="last-updated"><span class="material-symbols-rounded" aria-hidden="true">update</span>最后更新 <time id="lastUpdated" datetime="2026-12-11T23:45+08:00">2026 年 12 月 11 日 23:45</time></p>
+    <p class="last-updated"><span class="material-symbols-rounded" aria-hidden="true">update</span>最后更新 <time id="lastUpdated" datetime="2026-12-12T23:38+08:00">2026 年 12 月 12 日 23:38</time></p>
   </div>
 </footer>
 
@@ -1798,7 +2246,19 @@ footer .last-updated time { font-variant-numeric: tabular-nums; }
   var statusBadge = document.getElementById('statusBadge');
 
   function markApplied() {
-    if (applyBtn) {
+    var applyFab = document.getElementById("applyFab");
+  if (applyFab) {
+    applyFab.addEventListener("click", function () {
+      if (getCookie("goupi_apply") === "1") {
+        showSnackbar();
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        openDialog("confirmDialog");
+      }
+    });
+  }
+
+  if (applyBtn) {
       applyBtn.disabled = true;
       applyBtn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">check</span>已成功报名';
       applyBtn.classList.add('applied');
